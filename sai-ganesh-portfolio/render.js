@@ -221,24 +221,7 @@
       '</div>');
   });
 
-  /* ---------- education ---------- */
-  run('education', function () {
-    var d = S.education;
-    setHTML('education',
-      '<div class="container">' + head(d, 'edu-title') +
-        '<ul class="edu-grid">' +
-          d.items.map(function (e, i) {
-            return '<li class="card edu reveal"' + delay(i, 80) + '>' +
-              '<span class="pill-icon">' + icon('cap') + '</span>' +
-              '<p class="date">' + esc(e.dates) + '</p>' +
-              '<h3>' + esc(e.title) + '</h3>' +
-              '<p class="org">' + esc(e.school) + '</p>' +
-              (e.score ? '<p class="score">' + rich(e.score) + '</p>' : '') +
-            '</li>';
-          }).join('') +
-        '</ul>' +
-      '</div>');
-  });
+
 
   /* ---------- contact ---------- */
   run('contact', function () {
