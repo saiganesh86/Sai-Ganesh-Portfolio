@@ -146,11 +146,7 @@
           }).join('') +
         '</div>' +
       '</div>' +
-      '<div class="container"><dl class="stats reveal">' +
-        h.stats.map(function (s) {
-          return '<div><dt>' + esc(s.label) + '</dt><dd>' + esc(s.value) + '</dd></div>';
-        }).join('') +
-      '</dl></div>');
+      '</div>');
   });
 
   /* ---------- about ---------- */
