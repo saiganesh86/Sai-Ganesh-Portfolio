@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  HOW THIS SITE IS ORGANISED
+  ------------------------------------------------------------
+  To change TEXT, open the matching file in the "content" folder:
+
+    content/site.js        page title, menu links, brand name, footer
+    content/hero.js        top of the page (intro, typed words, numbers, code box)
+    content/about.js       About section
+    content/experience.js  Experience (jobs)
+    content/projects.js    Projects
+    content/skills.js      Skills
+    content/education.js   Education
+    content/contact.js     Your email / phone / LinkedIn + Contact section
+
+  You normally don't need to edit this file, render.js, script.js or styles.css.
+  ============================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sai Ganesh Chowdary — Python Backend Developer</title>
+  <meta name="description" content="Portfolio of Sompalli Sai Ganesh Chowdary — Python backend developer." />
+  <meta name="theme-color" content="#0b0d14" />
+  <meta property="og:title" content="Sai Ganesh Chowdary — Python Backend Developer" />
+  <meta property="og:description" content="Portfolio of Sompalli Sai Ganesh Chowdary — Python backend developer." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c8cff'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='%230b0d14'%3ESG%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <script>
+    // Set theme before first paint to avoid a flash; mark JS as available for reveal animations.
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      d.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Optional extra polish. Delete this line and the enhance.js line below to go back to the plain design. -->
+  <link rel="stylesheet" href="enhance.css" />
+</head>
+<body>
+  <!-- Icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Zm0 1 8 6 8-6"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.54h.06c.53-1 1.82-2.05 3.75-2.05 4 0 4.74 2.63 4.74 6.05V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4V9.75Z"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Zm0-8.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-6-6 6 6 6-6"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></symbol>
+      <symbol id="i-cap" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m2 9 10-5 10 5-10 5L2 9Zm5 3v4.5c0 1 2.2 2.5 5 2.5s5-1.5 5-2.5V12"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></symbol>
+      <symbol id="i-access" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5c4.5 1.3 9.5 1.3 14 0M12 9v5m0 0-3 6m3-6 3 6"/></g></symbol>
+      <symbol id="i-tool" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14.5 6.5a4 4 0 0 0 5 5L21 13l-8 8a2.1 2.1 0 0 1-3-3l8-8-1.5-1.5Zm0 0-3-3 2-.5 3 3-.5 2"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Header: brand + menu links come from content/site.js -->
+  <!-- Target for "Back to top" and the logo link. Must be a normal (non-fixed) element at the very top. -->
+  <div id="top" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brand" aria-label="Back to top">
+        <span class="brand-mark">SG</span>
+        <span class="brand-name">Sai Ganesh</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <ul id="nav-menu" class="nav-list"></ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Toggle theme">
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+          <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Each section below is filled in from its file in the "content" folder. -->
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="blob b1"></span><span class="blob b2"></span><span class="grid-fade"></span>
+      </div>
+      <div data-render="hero"></div>
+      <a class="scroll-hint" href="#about" aria-label="Scroll to About section"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
+    </section>
+
+    <section id="about"      class="section"         aria-labelledby="about-title"   data-render="about"></section>
+    <section id="experience" class="section alt"     aria-labelledby="exp-title"     data-render="experience"></section>
+    <section id="projects"   class="section"         aria-labelledby="proj-title"    data-render="projects"></section>
+    <section id="skills"     class="section alt"     aria-labelledby="skills-title"  data-render="skills"></section>
+    <section id="education"  class="section"         aria-labelledby="edu-title"     data-render="education"></section>
+    <section id="contact"    class="section contact" aria-labelledby="contact-title" data-render="contact"></section>
+  </main>
+
+  <footer class="site-footer" data-render="footer"></footer>
+
+  <noscript><p style="padding:2rem;text-align:center">This portfolio needs JavaScript enabled to display its content.</p></noscript>
+
+  <!-- 1) Your content (edit these) -->
+  <script src="content/site.js"></script>
+  <script src="content/hero.js"></script>
+  <script src="content/about.js"></script>
+  <script src="content/experience.js"></script>
+  <script src="content/projects.js"></script>
+  <script src="content/skills.js"></script>
+  <script src="content/education.js"></script>
+  <script src="content/contact.js"></script>
+  <!-- 2) Code that builds the page from your content (don't edit) -->
+  <script src="render.js"></script>
+  <script src="script.js"></script>
+  <script src="enhance.js"></script>
+</body>
+</html>

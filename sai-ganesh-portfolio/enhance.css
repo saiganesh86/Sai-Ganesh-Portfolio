@@ -1,0 +1,205 @@
+/* ==========================================================
+   enhance.css — optional extra polish, layered on top of styles.css.
+   TO GO BACK TO THE PLAIN DESIGN: delete the two lines in
+   index.html that mention "enhance.css" and "enhance.js".
+   ========================================================== */
+
+/* ---------- Scroll progress bar (top of the screen) ---------- */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 150; height: 3px;
+  background: var(--grad); transform: scaleX(0); transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+/* ---------- Section headings: line before the label, accent bar after the title ---------- */
+.kicker { display: inline-flex; align-items: center; gap: .65rem; }
+.kicker::before { content: ""; width: 1.75rem; height: 2px; border-radius: 2px; background: var(--grad); }
+.section-head h2::after {
+  content: ""; display: block; width: 3.25rem; height: 4px; margin-top: 1rem;
+  border-radius: 4px; background: var(--grad);
+}
+
+/* ---------- Soft dotted texture on the alternating sections ---------- */
+.section.alt {
+  background-image: radial-gradient(color-mix(in srgb, var(--text) 9%, transparent) 1px, transparent 1.3px);
+  background-size: 26px 26px;
+}
+
+/* ---------- Cursor spotlight + gradient edge on cards (mouse devices only) ---------- */
+@media (hover: hover) {
+  .card {
+    --mx: 50%; --my: 0%;
+    background-image: radial-gradient(
+      420px circle at var(--mx) var(--my),
+      color-mix(in srgb, var(--accent) 16%, transparent),
+      transparent 55%
+    );
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    background-position: center;
+    /* Hidden until hovered: fully transparent overlay is the default state. */
+  }
+  .card:not(:hover) { background-image: none; }
+}
+
+/* ---------- Project cards: big faint number in the corner ---------- */
+.project-grid { counter-reset: proj; }
+.project { counter-increment: proj; }
+.project::after {
+  content: counter(proj, decimal-leading-zero);
+  position: absolute; top: .6rem; right: 1.1rem;
+  font-family: var(--mono); font-size: 2.6rem; font-weight: 500; line-height: 1;
+  color: color-mix(in srgb, var(--text) 8%, transparent);
+  pointer-events: none; transition: color .3s ease;
+}
+.project:hover::after { color: color-mix(in srgb, var(--accent-2) 30%, transparent); }
+.project h3 { padding-right: 2.5rem; }
+
+/* ---------- Skill cards: accent bar on the title, brighter chips ---------- */
+.skill h3 { display: flex; align-items: center; gap: .6rem; }
+.skill h3::before {
+  content: ""; width: .5rem; height: 1.1rem; border-radius: 3px; background: var(--grad); flex: none;
+}
+.chips li { background: color-mix(in srgb, var(--accent) 7%, var(--surface-2)); }
+
+/* ---------- Timeline: glowing dot for the current job, gradient frame on cards ---------- */
+.t-item:first-child .t-dot {
+  background: #34d399;
+  box-shadow: 0 0 0 4px var(--bg-alt), 0 0 0 5px rgba(52, 211, 153, .5), 0 0 18px 4px rgba(52, 211, 153, .45);
+}
+.t-card { border-left: 3px solid color-mix(in srgb, var(--accent) 60%, transparent); }
+
+/* ---------- Hero polish ---------- */
+.stats > div { transition: background .25s ease; }
+@media (hover: hover) { .stats > div:hover { background: var(--surface-2); } }
+.code-card { transition: transform .4s ease; }
+@media (hover: hover) and (min-width: 900px) {
+  .code-card:hover { transform: perspective(900px) rotateY(-4deg) rotateX(2deg) translateY(-4px); }
+}
+
+/* ---------- Education: icon tile lights up on hover ---------- */
+.edu .pill-icon, .pillars .pill-icon { transition: background .3s ease, color .3s ease, transform .3s ease; }
+@media (hover: hover) {
+  .edu:hover .pill-icon, .pillars .card:hover .pill-icon {
+    background: var(--grad); color: var(--accent-ink); transform: rotate(-6deg) scale(1.06);
+  }
+}
+
+/* ---------- Footer: gradient hairline on top ---------- */
+.site-footer { position: relative; border-top: 0; }
+.site-footer::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent); opacity: .6;
+}
+
+/* ==========================================================
+   WHOLE-PAGE RESPONSE (not just cards)
+   ========================================================== */
+
+/* ---------- 1. The page background reacts to the cursor ---------- */
+/* A soft glow and a field of dots that light up around the mouse, on every section. */
+.cursor-fx { position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: 0; transition: opacity .5s ease; }
+.cursor-fx.on { opacity: 1; }
+.cursor-glow {
+  position: absolute; inset: 0;
+  background: radial-gradient(520px circle at var(--cx, 50%) var(--cy, 50%),
+    color-mix(in srgb, var(--accent) 11%, transparent), transparent 65%);
+}
+.cursor-dots {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(var(--accent-2) 1.2px, transparent 1.7px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(230px circle at var(--cx, 50%) var(--cy, 50%), #000 0%, transparent 100%);
+          mask-image: radial-gradient(230px circle at var(--cx, 50%) var(--cy, 50%), #000 0%, transparent 100%);
+  opacity: .3;
+}
+:root[data-theme="light"] .cursor-dots { opacity: .22; }
+
+/* ---------- 2. Hero floats gently against the mouse (depth) ---------- */
+/* Uses the separate "translate" property so it never fights the existing animations. */
+.hero-bg    { translate: calc(var(--px, 0) * -22px) calc(var(--py, 0) * -16px); transition: translate .5s ease-out; }
+.hero-visual{ translate: calc(var(--px, 0) *  -8px) calc(var(--py, 0) *  -6px); transition: translate .5s ease-out; }
+.float-chip.c1 { translate: calc(var(--px, 0) * 14px) calc(var(--py, 0) * 10px); }
+.float-chip.c2 { translate: calc(var(--px, 0) * 22px) calc(var(--py, 0) * 14px); }
+.float-chip.c3 { translate: calc(var(--px, 0) * 10px) calc(var(--py, 0) * 18px); }
+.float-chip { transition: translate .5s ease-out; }
+
+/* ---------- 3. Buttons and icons lean toward the cursor (set by enhance.js) ---------- */
+.btn, .icon-btn, .socials a, .to-top { transition-property: transform, box-shadow, border-color, background, color, translate; }
+.btn, .icon-btn, .socials a, .to-top { translate: var(--tx, 0) var(--ty, 0); }
+.to-top { display: inline-block; }
+
+/* Shine sweep across primary buttons */
+.btn-primary { position: relative; overflow: hidden; isolation: isolate; }
+.btn-primary::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .35) 50%, transparent 65%);
+  transform: translateX(-120%); transition: transform .7s ease;
+}
+@media (hover: hover) { .btn-primary:hover::after { transform: translateX(120%); } }
+
+/* ---------- 4. Text and headings respond ---------- */
+/* Section titles fill with the gradient, left to right, when hovered. */
+.section-head h2, .contact-copy h2 {
+  width: fit-content; max-width: 100%;
+  color: transparent; -webkit-text-fill-color: transparent;
+  background-image: var(--grad), linear-gradient(var(--text), var(--text));
+  background-size: 0% 100%, 100% 100%; background-repeat: no-repeat; background-position: left;
+  -webkit-background-clip: text; background-clip: text;
+  transition: background-size .7s ease;
+}
+@media (hover: hover) {
+  .section-head h2:hover, .contact-copy h2:hover { background-size: 100% 100%, 100% 100%; }
+  .section-head:hover .kicker::before { width: 3rem; }
+  .section-head:hover h2::after { width: 5.5rem; }
+
+  /* Lines of text slide forward and brighten under the pointer */
+  .bullets li, .facts li, .about-text p { transition: color .2s ease, transform .25s ease; }
+  .bullets li:hover, .facts li:hover { color: var(--text); transform: translateX(5px); }
+  .about-text p:hover { color: var(--text); }
+
+  /* Tags */
+  .tags li { transition: transform .2s ease, background .2s ease, border-color .2s ease; }
+  .tags li:hover { transform: translateY(-2px); background: color-mix(in srgb, var(--accent-2) 22%, transparent); border-color: var(--accent-2); }
+
+  /* Header: logo, theme button */
+  .brand-mark { transition: transform .35s ease; }
+  .brand:hover .brand-mark { transform: rotate(-8deg) scale(1.08); }
+  .icon-btn .icon { transition: transform .4s ease; }
+  #theme-toggle:hover .icon { transform: rotate(25deg); }
+
+  /* Stats numbers */
+  .stats dd { transition: transform .25s ease; }
+  .stats > div:hover dd { transform: scale(1.1); }
+}
+.kicker::before, .section-head h2::after { transition: width .4s ease; }
+
+/* ---------- 5. Desktop menu: underline grows from the centre ---------- */
+@media (min-width: 900px) {
+  .nav-list a:not(.nav-cta) { position: relative; }
+  .nav-list a:not(.nav-cta)::after {
+    content: ""; position: absolute; left: .85rem; right: .85rem; bottom: .2rem; height: 2px; border-radius: 2px;
+    background: var(--grad); transform: scaleX(0); transition: transform .3s ease;
+  }
+  .nav-list a:not(.nav-cta):hover::after, .nav-list a.active:not(.nav-cta)::after { transform: scaleX(1); }
+}
+
+/* ---------- 6. Touch screens: instant press feedback (no hover on phones) ---------- */
+@media (hover: none) {
+  .btn:active, .icon-btn:active, .socials a:active, .chips li:active, .tags li:active { transform: scale(.94); }
+  .card:active { transform: scale(.985); border-color: rgba(124, 140, 255, .45); }
+  .nav-list a:active { background: var(--surface-2); }
+}
+
+/* ---------- Respect "reduce motion" ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .cursor-fx { display: none; }
+  .hero-bg, .hero-visual, .float-chip, .btn, .icon-btn, .socials a, .to-top { translate: none !important; }
+  .btn-primary::after { display: none; }
+}
+
+@media print {
+  .scroll-progress, .cursor-fx { display: none !important; }
+  .section-head h2, .contact-copy h2 { color: #000; -webkit-text-fill-color: #000; background: none; }
+}
+
