@@ -347,7 +347,9 @@ h1 { font-size: clamp(2.15rem, 7.2vw, 4rem); line-height: 1.1; letter-spacing: -
 .score strong { font-size: 1.2rem; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 /* ---------- Contact ---------- */
-.contact { padding-top: 0; }
+.contact {
+  padding-top: 3rem;
+}
 .contact-card {
   position: relative; overflow: hidden; display: grid; gap: 2rem;
   padding: clamp(1.5rem, 5vw, 3.5rem); border-radius: calc(var(--radius) + 6px);
