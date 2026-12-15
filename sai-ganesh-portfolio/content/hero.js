@@ -25,7 +25,6 @@ SITE.hero = {
   primaryButton:   { label: "View my work", href: "#projects" },
   secondaryButton: { label: "Get in touch", href: "#contact" },
 
-  // The four numbers under the hero.
 
   // The small code window on the right.
   code: {
