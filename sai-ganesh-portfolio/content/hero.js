@@ -26,12 +26,6 @@ SITE.hero = {
   secondaryButton: { label: "Get in touch", href: "#contact" },
 
   // The four numbers under the hero.
-  stats: [
-    { value: "2", label: "Internships" },
-    { value: "3", label: "Python web frameworks" },
-    { value: "2", label: "SQL databases" },
-    { value: "1", label: "Full-stack platform built end to end" }
-  ],
 
   // The small code window on the right.
   code: {
