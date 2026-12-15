@@ -10,21 +10,15 @@ SITE.about = {
   heading: "Python backend at the core",
 
   paragraphs: [
-    "I’m a **2026 B.Tech graduate in Data Science and Artificial Intelligence** from " +
-    "ICFAI University, currently a software engineering intern at **Eli Lilly and Company**. " +
-    "Python is my main language, and backend is where I’m strongest: I build REST APIs and " +
-    "services with **FastAPI** and **Django** on top of PostgreSQL.",
+    "I’m currently working as a Software Engineering Intern at Eli Lilly and Company, where I independently designed and developed the backend for an internal work-request platform and built a synthetic data generation tool to support testing for Adobe Experience Platform. Previously, at UVXYZ Labs, I developed Django-based applications and implemented dynamic pricing logic for a commercial e-commerce platform.",
 
-    "At UVXYZ Labs I built Django applications and a dynamic pricing engine for a commercial " +
-    "e-commerce product. At Lilly I designed the backend for an internal work-request platform " +
-    "and built a synthetic-data tool used to test Adobe Experience Platform.",
+    "My primary engineering focus is backend development, with Python as my main programming language. I build REST APIs and backend services using FastAPI and Django, with PostgreSQL for database management. I also have hands-on full-stack development experience. I independently designed and developed an end-to-end work-request platform, taking ownership of the entire process, from database architecture and backend development to frontend implementation using Next.js and React.",
 
-    "I’ve also built full-stack. I designed and built the entire work-request platform on my own: " +
-    "the FastAPI and PostgreSQL backend, the Next.js and React frontend, and everything between, " +
-    "so I’m comfortable owning a feature from database to browser."
+    "I enjoy solving engineering challenges, building practical applications, and taking ownership of features throughout the software development lifecycle.",
+
+    "I’m a 2026 B.Tech graduate in Data Science and Artificial Intelligence from ICFAI University, with a strong interest in backend engineering, software development, and applied AI."
   ],
 
-  // The three cards on the right.
   cards: [
     {
       icon: "layers",
